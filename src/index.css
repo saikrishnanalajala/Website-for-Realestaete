@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 100% 97%;
+    --foreground: 160 30% 12%;
+
+    --card: 40 60% 98%;
+    --card-foreground: 160 30% 12%;
+
+    --popover: 40 60% 98%;
+    --popover-foreground: 160 30% 12%;
+
+    --primary: 162 78% 20%;
+    --primary-foreground: 42 100% 97%;
+
+    --secondary: 160 20% 22%;
+    --secondary-foreground: 42 100% 97%;
+
+    --muted: 43 40% 93%;
+    --muted-foreground: 160 10% 40%;
+
+    --accent: 43 40% 93%;
+    --accent-foreground: 160 30% 12%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 42 100% 97%;
+
+    --border: 40 30% 88%;
+    --input: 40 30% 88%;
+    --ring: 162 78% 20%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 40 60% 98%;
+    --sidebar-foreground: 160 30% 12%;
+    --sidebar-primary: 162 78% 20%;
+    --sidebar-primary-foreground: 42 100% 97%;
+    --sidebar-accent: 43 40% 93%;
+    --sidebar-accent-foreground: 160 30% 12%;
+    --sidebar-border: 40 30% 88%;
+    --sidebar-ring: 162 78% 20%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.06);
+  }
+
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-20 py-20 md:py-28;
+  }
+
+  .text-gradient {
+    @apply text-transparent bg-clip-text bg-gradient-to-r from-foreground via-foreground/80 to-primary;
+  }
+}
+
+@layer utilities {
+  .ease-expo {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
